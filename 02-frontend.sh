@@ -36,7 +36,7 @@ validate() {
  fi
 }
 
-echo "This script started at :, $time"
+echo "This script started at : $time"
 dnf module disable nginx -y &>> $logfile
 validate $? "disabling ngix" 
 dnf module enable nginx:1.26 -y &>> $logfile
@@ -57,7 +57,7 @@ nginx -t &>> $logfile
 validate $? "validate the nginx syntax"
 systemctl restart nginx &>> $logfile
 validate $? "restart the ngnix"
-echo "This script ended at :, $time"
+echo "This script ended at : $time"
 
 
 
