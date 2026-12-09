@@ -51,15 +51,14 @@ fi
 validate $? "add roboshop user"
 if [ -d "/app" ]; then 
 rm -rf /app
-else
-mkdir -p /app
 fi
+mkdir -p /app
+
 validate $? "validate  /app folder"
 curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>> $logfile
-cd /app &>> $logfile
-unzip /tmp/catalogue.zip &>> $logfile
+cd /app ; unzip /tmp/catalogue.zip &>> $logfile
 validate $? "unzip catalogue zip file"
-cd /app 
+cd /app &>> $logfile 
 npm install &>> $logfile 
 validate $? "npm install"
 cp "$script_dir/catalogue.service" /etc/systemd/system/catalogue.service &>> $logfile
