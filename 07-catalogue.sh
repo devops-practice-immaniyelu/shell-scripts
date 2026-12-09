@@ -59,11 +59,13 @@ curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/robosho
 cd /app &>> $logfile
 unzip /tmp/catalogue.zip &>> $logfile
 validate $? "unzip catalogue zip file"
-cd /app &>> $logfile
+cd /app 
 npm install &>> $logfile 
 validate $? "npm install"
 systemctl daemon-reload &>> $logfile
+validate $? "reload catalogue"
 systemctl enable catalogue &>> $logfile 
+validate $? "enable catalogue"
 systemctl start catalogue &>> $logfile 
 validate $? "start catalogue"
 cp mongo1.repo /etc/yum.repos.d/mongo.repo &>> $logfile 
