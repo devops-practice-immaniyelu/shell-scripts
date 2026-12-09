@@ -10,7 +10,7 @@ g="\e[32m"
 y="\e[33m"
 n="\e[0m"
 time=$(date +"%Y-%m-%d %H:%M:%S")
-script_dir="$(cd "$(dirname "$0")" && pwd)"
+script_dir="$(cd "$(dirname "$0")")
 
 # if [ $# -eq 0 ]; then
 #         echo "please pass atlease 1 argument"
@@ -62,7 +62,7 @@ validate $? "unzip catalogue zip file"
 cd /app 
 npm install &>> $logfile 
 validate $? "npm install"
-cp $script_dir/catalogue.service /etc/systemd/system/catalogue.service &>> $logfile
+cp "$script_dir/catalogue.service" /etc/systemd/system/catalogue.service &>> $logfile
 validate $? "copy catalogue service file"
 systemctl daemon-reload &>> $logfile
 validate $? "reload catalogue"
@@ -70,7 +70,7 @@ systemctl enable catalogue &>> $logfile
 validate $? "enable catalogue"
 systemctl start catalogue &>> $logfile 
 validate $? "start catalogue"
-cp $script_dir/mongo1.repo /etc/yum.repos.d/mongo.repo &>> $logfile 
+cp "$script_dir/mongo1.repo" /etc/yum.repos.d/mongo.repo &>> $logfile 
 dnf install mongodb-mongosh -y &>> $logfile 
 validate $? "install mongodb client"
 mongosh --host mongodb.immaniyelu.shop </app/db/master-data.js &>> $logfile 
