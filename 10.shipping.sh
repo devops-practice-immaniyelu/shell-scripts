@@ -61,9 +61,9 @@ rm -rf /app
 fi
 mkdir -p /app
 validate $? "validate  /app folder"
-curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip
-cd /app
-unzip /tmp/shipping.zip
+curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>> $logfile
+cd /app &>> $logfile
+unzip /tmp/shipping.zip &>> $logfile
 validate $? "unzip shipping folder"
 dnf install mysql -y  &>> $logfile
 validate $? "install mysql client"
