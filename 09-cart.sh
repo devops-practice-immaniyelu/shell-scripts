@@ -1,5 +1,5 @@
 #!/bin/bash
-user_id=$(id -u)
+cart_id=$(id -u)
 log_directory="/var/log/roboshop"
 logfile="$log_directory/$0.log"
 sudo mkdir -p "$log_directory"
@@ -11,6 +11,7 @@ y="\e[33m"
 n="\e[0m"
 time=$(date +"%Y-%m-%d %H:%M:%S")
 script_dir="$(cd "$(dirname "$0")" && pwd)"
+#echo $script_dir
 
 # if [ $# -eq 0 ]; then
 #         echo "please pass atlease 1 argument"
@@ -55,19 +56,19 @@ else
 mkdir -p /app
 fi
 validate $? "validate  /app folder"
-curl -L -o /tmp/cart.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-v4.zip &>> $logfile
+curl -L -o /tmp/cart.zip https://raw.githubcartcontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-v4.zip &>> $logfile
 cd /app &>> $logfile
 unzip /tmp/cart.zip &>> $logfile
 validate $? "unzip cart zip file"
 cd /app 
 npm install &>> $logfile 
 validate $? "npm install"
-cp "$script_dir/cart.service" /etc/systemd/system/cart.service &>> $logfile
+cp $script_dir/cart.service /etc/systemd/system/cart.service &>> $logfile
 validate $? "copy cart service file"
 systemctl daemon-reload &>> $logfile
 validate $? "reload cart"
 systemctl enable cart &>> $logfile 
-validate $? "enable cart"
+validate $? "enable user"
 systemctl start cart &>> $logfile 
 validate $? "start cart"
-echo "This script ended at : $time" 
+echo "This script ended at : $time"
