@@ -43,7 +43,11 @@ dnf module enable nodejs:24 -y &>> $logfile
 validate $? "enable nodejs 24"
 dnf install nodejs -y &>> $logfile 
 validate $? "install nodejs"
+if [ id roboshop &>/dev/null ] ; then
+echo "user already exist"
+else
 useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logfile
+fi
 validate $? "add roboshop user"
 if [ -d "/app" ]; then 
 rm -rf /app
