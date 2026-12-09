@@ -10,7 +10,7 @@ g="\e[32m"
 y="\e[33m"
 n="\e[0m"
 time=$(date +"%Y-%m-%d %H:%M:%S")
-script_dir="$(cd "$(dirname "$0")")
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 # if [ $# -eq 0 ]; then
 #         echo "please pass atlease 1 argument"
