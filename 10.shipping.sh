@@ -65,6 +65,9 @@ curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop
 cd /app &>> $logfile
 unzip /tmp/shipping.zip &>> $logfile
 validate $? "unzip shipping folder"
+mvn clean package
+mv target/shipping.jar shipping.jar
+validate $? "mvn compile "
 dnf install mysql -y  &>> $logfile
 validate $? "install mysql client"
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/master-data.sql  &>> $logfile
