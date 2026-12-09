@@ -46,12 +46,12 @@ validate $? "start the nginx"
 rm -rf /usr/share/nginx/html/* &>> $log_file 
 validate $? "remove the nginx folder"
 curl -L -o /tmp/frontend.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip & >> $log_file
-cd /usr/share/nginx/html & >> $log_file
-unzip /tmp/frontend.zip  & >> $log_file
+cd /usr/share/nginx/html &>> $log_file
+unzip /tmp/frontend.zip  &>> $log_file
 validate $? "copy and unzip the latest files"
-nginx -t & >> $log_file 
+nginx -t &>> $log_file 
 validate $? "validate the nginx syntax"
-systemctl restart nginx & >> $log_file
+systemctl restart nginx &>> $log_file
 validate $? "restart the ngnix"
 
 
