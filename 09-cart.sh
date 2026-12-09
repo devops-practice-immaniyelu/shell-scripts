@@ -52,12 +52,11 @@ fi
 validate $? "add roboshop user"
 if [ -d "/app" ]; then 
 rm -rf /app
-else
-mkdir -p /app
 fi
+mkdir -p /app
 validate $? "validate  /app folder"
 curl -L -o /tmp/cart.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-v4.zip  &>> $logfile
-cd /app 
+cd /app &>> $logfile
 unzip /tmp/cart.zip &>> $logfile
 validate $? "unzip cart zip file"
 cd /app 
