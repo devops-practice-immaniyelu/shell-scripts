@@ -37,13 +37,13 @@ validate() {
 
 echo "This script started at : $time"
 
-dnf module disable nodejs -y
+dnf module disable nodejs -y &>> $logfile 
 validate $? "disable nodejs module"
-dnf module enable nodejs:24 -y
+dnf module enable nodejs:24 -y &>> $logfile 
 validate $? "enable nodejs 24"
-dnf install nodejs -y
+dnf install nodejs -y &>> $logfile 
 validate $? "install nodejs"
-useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logfile
 validate $? "add roboshop user"
 if [ -d "/app" ]; then 
 rm -rf /app
@@ -51,21 +51,21 @@ else
 mkdir -p /app
 fi
 validate $? "validate  /app folder"
-curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
-cd /app
-unzip /tmp/catalogue.zip
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>> $logfile
+cd /app &>> $logfile
+unzip /tmp/catalogue.zip &>> $logfile
 validate $? "unzip catalogue zip file"
-cd /app
-npm install
+cd /app &>> $logfile
+npm install &>> $logfile 
 validate $? "npm install"
-systemctl daemon-reload
-systemctl enable catalogue
-systemctl start catalogue
+systemctl daemon-reload &>> $logfile
+systemctl enable catalogue &>> $logfile 
+systemctl start catalogue &>> $logfile 
 validate $? "start catalogue"
-cp mongo1.repo /etc/yum.repos.d/mongo.repo
+cp mongo1.repo /etc/yum.repos.d/mongo.repo &>> $logfile 
 
-dnf install mongodb-mongosh -y
+dnf install mongodb-mongosh -y &>> $logfile 
 validate $? "install mongodb client"
-mongosh --host mongodb.immaniyelu.shop </app/db/master-data.js 
+mongosh --host mongodb.immaniyelu.shop </app/db/master-data.js &>> $logfile 
 validate $? "upload the data"
 echo "This script ended at : $time"
