@@ -42,7 +42,7 @@ dnf install erlang rabbitmq-server -y  &>> $logfile
 validate $? "install rabbitmq server"
 systemctl enable rabbitmq-server  &>> $logfile
 validate $? "enable rabbitmq server"
-systemctl start rabbitmq  &>> $logfile
+systemctl start rabbitmq-server &>> $logfile
 validate $? "start rabbitmq server"
 rabbitmqctl add_user roboshop roboshop123  &>> $logfile
 validate $? "add roboshop user"
