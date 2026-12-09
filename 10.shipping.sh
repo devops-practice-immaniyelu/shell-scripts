@@ -70,7 +70,7 @@ validate $? "install mysql client"
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/master-data.sql  &>> $logfile
 mysql -h mysql.immaniyelu.shop -uroot -pRoboShop@1 < /app/db/app-user.sql  &>> $logfile
 validate $? "data loading"
-cp shipping.service /etc/systemd/system/shipping.service  &>> $logfile
+cp $script_dir/shipping.service /etc/systemd/system/shipping.service  &>> $logfile
 systemctl daemon-reload  &>> $logfile 
 validate $? "system demon reload"
 systemctl enable shipping  &>> $logfile 
