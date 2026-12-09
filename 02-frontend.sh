@@ -11,7 +11,7 @@ g="\e[32m"
 y="\e[33m"
 n="\e[0m"
 time=$(date +"%Y-%m-%d %H:%M:%S")
-
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 # if [ $# -eq 0 ]; then
 #         echo "please pass atlease 1 argument"
@@ -53,7 +53,7 @@ curl -L -o /tmp/frontend.zip https://raw.githubusercontent.com/daws-92s/roboshop
 cd /usr/share/nginx/html &>> $logfile
 unzip /tmp/frontend.zip  &>> $logfile
 validate $? "copy and unzip the latest files"
-cp roboshop.conf /etc/nginx/default.d/roboshop.conf
+cp "$script_dir/roboshop.conf" /etc/nginx/default.d/roboshop.conf
 validate $? "copy the conf file to /etc folder"
 nginx -t &>> $logfile 
 validate $? "validate the nginx syntax"
