@@ -60,7 +60,7 @@ cd /app &>> $logfile
 python3.14 -m venv /app/.venv &>> $logfile 
 /app/.venv/bin/pip install -r requirements.txt &>> $logfile 
 validate $? "python compilation"
-cp payment.service /etc/systemd/system/payment.service &>> $logfile 
+cp "$script_dir/payment.service" /etc/systemd/system/payment.service &>> $logfile 
 systemctl daemon-reload &>> $logfile  
 validate $? "demon reload"
 systemctl enable payment &>> $logfile 
