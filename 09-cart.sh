@@ -70,4 +70,4 @@ systemctl enable cart &>> $logfile
 validate $? "enable cart"
 systemctl start cart &>> $logfile 
 validate $? "start cart"
-echo "This script ended at : $time"
+echo "This script ended at : $time" 
