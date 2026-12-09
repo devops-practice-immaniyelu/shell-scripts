@@ -46,7 +46,7 @@ alternatives --set java /usr/lib/jvm/java-25-openjdk/bin/java  &>> $logfile
 
 validate $? "setup correct java version"
 
-echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh  &>> $logfile
+echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
 source /etc/profile.d/java.sh  &>> $logfile
 echo $JAVA_HOME  &>> $logfile
 validate $? "java enviornment setup"
@@ -65,6 +65,7 @@ curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop
 cd /app &>> $logfile
 unzip /tmp/shipping.zip &>> $logfile
 validate $? "unzip shipping folder"
+#export JAVA_HOME=/path/to/jdk-25
 mvn clean package &>> $logfile
 mv target/shipping.jar shipping.jar &>> $logfile
 validate $? "mvn compile "
