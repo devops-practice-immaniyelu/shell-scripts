@@ -10,6 +10,9 @@ r="\e[31m"
 g="\e[32m"
 y="\e[33m"
 n="\e[0m"
+time=$(date +"%Y-%m-%d %H:%M:%S")
+
+
 # if [ $# -eq 0 ]; then
 #         echo "please pass atlease 1 argument"
 #         echo "Usage :: $0 package name"
@@ -33,6 +36,7 @@ validate() {
  fi
 }
 
+echo "This script started at :, $time"
 dnf module disable nginx -y &>> $logfile
 validate $? "disabling ngix" 
 dnf module enable nginx:1.26 -y &>> $logfile
@@ -53,7 +57,7 @@ nginx -t &>> $logfile
 validate $? "validate the nginx syntax"
 systemctl restart nginx &>> $logfile
 validate $? "restart the ngnix"
-
+echo "This script ended at :, $time"
 
 
 
