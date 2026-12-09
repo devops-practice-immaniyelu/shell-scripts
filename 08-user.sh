@@ -11,7 +11,7 @@ y="\e[33m"
 n="\e[0m"
 time=$(date +"%Y-%m-%d %H:%M:%S")
 script_dir="$(cd "$(dirname "$0")" && pwd)"
-echo $script_dir
+#echo $script_dir
 
 # if [ $# -eq 0 ]; then
 #         echo "please pass atlease 1 argument"
@@ -63,7 +63,7 @@ validate $? "unzip user zip file"
 cd /app 
 npm install &>> $logfile 
 validate $? "npm install"
-cp user.service /etc/systemd/system/user.service &>> $logfile
+cp $script_dir/user.service /etc/systemd/system/user.service &>> $logfile
 validate $? "copy user service file"
 systemctl daemon-reload &>> $logfile
 validate $? "reload user"
