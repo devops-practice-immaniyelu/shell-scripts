@@ -53,6 +53,8 @@ curl -L -o /tmp/frontend.zip https://raw.githubusercontent.com/daws-92s/roboshop
 cd /usr/share/nginx/html &>> $logfile
 unzip /tmp/frontend.zip  &>> $logfile
 validate $? "copy and unzip the latest files"
+cp roboshop.conf /etc/nginx/default.d/roboshop.conf
+validate $? "copy the conf file to /etc folder"
 nginx -t &>> $logfile 
 validate $? "validate the nginx syntax"
 systemctl restart nginx &>> $logfile
