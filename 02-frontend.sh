@@ -26,36 +26,32 @@ fi
 
 validate() {
  if [ $2 -ne 0 ]; then
-  echo -e "Installing $2 is $r Failure..$n"
+  echo -e "Installing $2 is $r Failure..$n" | tee -a $log_file
   exit 1
  else
-  echo -e "Installing $2 is $g Success..$n"
+  echo -e "Installing $2 is $g Success..$n" | tee -a $log_file
  fi
 }
 
-dnf module disable nginx -y
+dnf module disable nginx -y &>> $log_file
 validate $? "disabling ngix" 
-dnf module enable nginx:1.26 -y
+dnf module enable nginx:1.26 -y &>> $log_file
 validate $? "enabling ngnix 1.26" 
-dnf install nginx -y
+dnf install nginx -y &>> $log_file 
 validate $? "installing the nginx 1.26"
-systemctl enable nginx
+systemctl enable nginx &>> $log_file
 validate $? "enabling the nginx"
-systemctl start nginx
+systemctl start nginx &>> $log_file
 validate $? "start the nginx"
-rm -rf /usr/share/nginx/html/*
+rm -rf /usr/share/nginx/html/* &>> $log_file 
 validate $? "remove the nginx folder"
-
-curl -L -o /tmp/frontend.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
-cd /usr/share/nginx/html
-unzip /tmp/frontend.zip
+curl -L -o /tmp/frontend.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip & >> $log_file
+cd /usr/share/nginx/html & >> $log_file
+unzip /tmp/frontend.zip  & >> $log_file
 validate $? "copy and unzip the latest files"
-
-nginx -t
-
+nginx -t & >> $log_file 
 validate $? "validate the nginx syntax"
-systemctl restart nginx
-
+systemctl restart nginx & >> $log_file
 validate $? "restart the ngnix"
 
 
