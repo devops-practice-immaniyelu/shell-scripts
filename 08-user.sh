@@ -62,6 +62,8 @@ validate $? "unzip user zip file"
 cd /app 
 npm install &>> $logfile 
 validate $? "npm install"
+cp user.service /etc/systemd/system/user.service &>> $logfile
+validate $? "copy user service file"
 systemctl daemon-reload &>> $logfile
 validate $? "reload user"
 systemctl enable user &>> $logfile 
