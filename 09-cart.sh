@@ -1,5 +1,5 @@
 #!/bin/bash
-cart_id=$(id -u)
+user_id=$(id -u)
 log_directory="/var/log/roboshop"
 logfile="$log_directory/$0.log"
 sudo mkdir -p "$log_directory"
@@ -20,7 +20,7 @@ script_dir="$(cd "$(dirname "$0")" && pwd)"
 #         echo " script is executing $1"
 # fi
 
-if [ $user_id -ne 0 ]; then
+if [ "$user_id" -ne 0 ]; then
 echo -e "$r Please execute this script in root user $n"
 exit 1
 fi
