@@ -56,8 +56,8 @@ else
 mkdir -p /app
 fi
 validate $? "validate  /app folder"
-curl -L -o /tmp/cart.zip https://raw.githubcartcontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-v4.zip &>> $logfile
-cd /app &>> $logfile
+curl -L -o /tmp/cart.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-v4.zip  &>> $logfile
+cd /app 
 unzip /tmp/cart.zip &>> $logfile
 validate $? "unzip cart zip file"
 cd /app 
